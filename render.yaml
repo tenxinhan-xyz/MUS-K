@@ -1,0 +1,17 @@
+services:
+  - type: worker
+    name: tenxinhan-yt-rich
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: python yt_rich_bot.py
+    envVars:
+      - key: AUTO_CLEANUP
+        value: "1"
+      - key: SEARCH_LIMIT
+        value: "10"
+      - key: PLAYLIST_LIMIT
+        value: "15"
+      - key: MAX_FILE_MB
+        value: "45"
+      - key: PLAYLIST_DB
+        value: "playlists.db"
